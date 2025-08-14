@@ -11,7 +11,7 @@ class ValidationError(Exception):
         return "\n".join(f"- {msg}" for msg in self.errors)
 
 
-class User:
+class UserVerification:
     def __init__(self, username, email, raw_password, role="user"):
         self.username = username
         self.role = role
@@ -51,19 +51,28 @@ class User:
     def verify_password(self, raw_password):
         return verify_password(raw_password, self._password_hash)
 
+
+class AdminUserVerification(UserVerification):
+    def __init__(self, username, email, password):
+        super().__init__(username, email, password, role="admin")
+
+
+class User:
+    def __init__(self, user):
+        self.user = user
+
     def to_dict(self, mask_password=False):
         return {
-            "username": self.username,
-            "email": self.email,
-            "password": "<hidden>" if mask_password else self._password_hash,
-            "role": self.role
+            "username": self.user.username,
+            "email": self.user.email,
+            "password": "<hidden>" if mask_password else self.user._password_hash,
+            "role": self.user.role
         }
 
     @classmethod
     def from_dict(cls, data):
         if data.get("role") == "admin":
-            from models.user import AdminUser
-            user = AdminUser.__new__(AdminUser)
+            user = AdminUserVerification.__new__(AdminUserVerification)
             user.username = data["username"]
             user.email = data["email"]
             user._password_hash = data["password"]
@@ -78,6 +87,6 @@ class User:
             return user
 
 
-class AdminUser(User):
-    def __init__(self, username, email, password):
-        super().__init__(username, email, password, role="admin")
+class Admin:
+    def __init__(self, user):
+        super().__init__(user)

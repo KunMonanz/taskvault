@@ -1,7 +1,7 @@
 from core.decorators import require_permission
 from utils.load import load_json
 from core.constants import USER_FILE
-from models.user import User
+from models.user import UserVerification
 import json
 
 class UserManager:
@@ -16,17 +16,17 @@ class UserManager:
 
     def _load_users(self):
         user_list = load_json(USER_FILE)
-        return [User.from_dict(u) for u in user_list]
+        return [UserVerification.from_dict(u) for u in user_list]
 
     @require_permission("admin")
     def save_user(self, user_obj):
         users = self._load_users()
         if any(u.email == user_obj.email for u in users):
-            raise ValueError(f"User {user_obj.email} already exists")
+            raise ValueError(f"UserVerification {user_obj.email} already exists")
         users.append(user_obj)
         with open(USER_FILE, "w") as f:
             json.dump([u.to_dict() for u in users], f, indent=4)
-        return f"User {user_obj.username} saved successfully"
+        return f"UserVerification {user_obj.username} saved successfully"
 
     def find_user_by_email(self, email):
         for user in self._load_users():

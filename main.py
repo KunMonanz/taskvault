@@ -1,18 +1,18 @@
 if __name__ == "__main__":
-    from models.user import User, AdminUser
+    from models.user import UserVerification, AdminUserVerification
     from services.task_manager import TaskManager
     from services.auth import AuthService
 
-    admin = AdminUser("Alice Admin", "alice.admin@example.com", "AdminPass123!")
-    user = User("Charlie User", "charlie.user@example.com", "UserPass456!")
+    admin = AdminUserVerification("Alice Admin", "alice.admin@example.com", "AdminPass123!")
+    user = UserVerification("Charlie UserVerification", "charlie.user@example.com", "UserPass456!")
 
     AuthService.signup("Alice Admin", "alice.admin@example.com", "AdminPass123!", role="admin")
-    AuthService.signup("Charlie User", "charlie.user@example.com", "UserPass456!")
+    AuthService.signup("Charlie UserVerification", "charlie.user@example.com", "UserPass456!")
 
     admin_tm = TaskManager(admin)
     user_tm = TaskManager(user)
 
-    # --- User creates a task ---
+    # --- UserVerification creates a task ---
     print("\n👷 Charlie creates a task:")
     print(user_tm.create_task(
         title="Buy groceries",

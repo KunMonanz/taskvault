@@ -28,7 +28,7 @@ def save_user(user_obj):
     users.append(new_user)
     with open(USER_FILE, 'w') as file:
         json.dump(users, file, indent=4)
-    return f"User {new_user['username']} created successfully"
+    return f"UserVerification {new_user['username']} created successfully"
 
 def load_tasks():
     task_dicts = load_json(TASK_FILE)
