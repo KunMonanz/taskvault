@@ -1,26 +1,8 @@
 [
   {
-    "username": "MeAdmin",
-    "email": "No1admin@example.com",
-    "password": "45c15dd3ce6f874b99ab0c0a19dfef4f:a37909250b09943a921091e2608aa0251cf50665dcdc52d8c77db3604f857bea",
-    "role": "admin"
-  },
-  {
-    "username": "Bobo",
-    "email": "bobo@example.com",
-    "password": "41fd76c32ac2ebdb1ff90783df248237:bf94654f813ad20d16e5adbb76f681da1de85467a85217675966d7617961a9dc",
-    "role": "user"
-  },
-  {
-    "username": "Alice Admin",
-    "email": "alice.admin@example.com",
-    "password": "58e7d78bae164c388f24f626bf6cb24d:e9e7fe68ff216d9a78b6c0d880bf3ec0ca87ec2e2a4073a0f90698a96d4858c2",
-    "role": "admin"
-  },
-  {
-    "username": "Charlie User",
-    "email": "charlie.user@example.com",
-    "password": "26e1ba86ea9a0ce50c62f0fd32314e4e:0e34d5112d40419d12606cdcbee8c9f86c27a7f8985fd94327e2f84dbdc00ff7",
+    "username": "JaneDoe",
+    "email": "janedoe@example.com",
+    "password": "a3ac481371446d737cf187667a21a31a:1144fae1f386c593a68f8ad6e13ba5b875d9277f28c97b52620d675dd46c87d2",
     "role": "user"
   }
 ]

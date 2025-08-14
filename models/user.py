@@ -58,7 +58,7 @@ class AdminUserVerification(UserVerification):
 
 
 class User:
-    def __init__(self, user):
+    def __init__(self, user: UserVerification):
         self.user = user
 
     def to_dict(self, mask_password=False):
@@ -79,7 +79,9 @@ class User:
             user.role = data.get("role", "admin")
             return user
         else:
-            user = cls.__new__(cls)
+            user = UserVerification.__new__(UserVerification)
+            if "role" not in data:
+                data["role"] = "user"
             user.username = data["username"]
             user.email = data["email"]
             user._password_hash = data["password"]
@@ -87,6 +89,13 @@ class User:
             return user
 
 
-class Admin:
+class Admin(User):
     def __init__(self, user):
         super().__init__(user)
+
+    def to_dict(self, mask_password=False):
+        return super().to_dict(mask_password)
+
+    @classmethod
+    def from_dict(cls, data):
+        return User.from_dict(data)

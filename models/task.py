@@ -13,17 +13,23 @@ class Task:
         self.status = 'pending'
         self.created_at = datetime.now()
         self.id = generate_task_id()
+        self.updated_at = None  
 
     def to_dict(self):
+        def iso(dt):
+            if isinstance(dt, datetime):
+                return dt.isoformat()
+            return dt  # If already a string or None
+
         return {
             "owner": self.owner,
             "title": self.title,
             "task_id": self.id,
             "task": self.task,
             "status": self.status,
-            "created_at": self.created_at.isoformat(),
-            "due_date": self.due_date.isoformat(),
-            "updated_at": self.updated_at.isoformat() if hasattr(self, "updated_at") else None
+            "created_at": iso(self.created_at),
+            "due_date": iso(self.due_date),
+            "updated_at": iso(self.updated_at) if self.updated_at is not None else None
         }
 
     @classmethod
@@ -36,6 +42,8 @@ class Task:
         task.id = data.get("task_id") or data.get("id")
         task.created_at = datetime.fromisoformat(data["created_at"])
         task.due_date = datetime.fromisoformat(data["due_date"])
+        updated_at = data.get("updated_at")
+        task.updated_at = datetime.fromisoformat(updated_at) if updated_at else None
         return task
 
 

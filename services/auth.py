@@ -1,4 +1,4 @@
-from models.user import UserVerification
+from models.user import User,Admin, UserVerification
 from core.constants import USER_FILE
 import json
 
@@ -8,7 +8,7 @@ class AuthService:
     def _load_users():
         try:
             with open(USER_FILE, "r") as f:
-                return [UserVerification.from_dict(u) for u in json.load(f)]
+                return [User.from_dict(u) for u in json.load(f)]
         except (FileNotFoundError, json.JSONDecodeError):
             return []
 
@@ -26,12 +26,14 @@ class AuthService:
         if role == "admin":
             from models.user import AdminUserVerification
             new_user = AdminUserVerification(username, email, password)
+            dict_user = User(new_user)
         else:
             new_user = UserVerification(username, email, password)
+            dict_user = Admin(new_user)
 
-        users.append(new_user)
+        users.append(dict_user)
         AuthService._save_users(users)
-        return f"UserVerification {username} registered successfully"
+        return f"User {username} registered successfully"
 
     @staticmethod
     def login(email: str, password: str):
